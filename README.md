@@ -71,6 +71,17 @@ Some popular ones: [CFT](https://www.weeple.in/tools/cft-calculator), [CBM](http
 
 Every response carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset` headers. Over the limit you get HTTP 429 with a `Retry-After` header. Errors share one shape, `{"error": {"code": "...", "message": "..."}}`, with status 400 (bad request), 404 (unknown calculator or endpoint) or 422 (inputs that cannot be calculated).
 
+## Embed a calculator (no code)
+
+Every calculator can also be embedded on a website as an iframe. Open any calculator on [weeple.in/tools](https://www.weeple.in/tools) and copy the code from its "Add this calculator to your website" section, or use this pattern:
+
+```html
+<iframe src="https://www.weeple.in/embed/cft-calculator" title="CFT Calculator" width="100%" height="760" style="border:0;max-width:760px" loading="lazy"></iframe>
+<p style="font-size:13px">CFT Calculator by <a href="https://www.weeple.in/tools/cft-calculator">Weeple</a></p>
+```
+
+Swap `cft-calculator` for any slug from `/calculators`. The copied code also includes a small script that resizes the iframe to fit.
+
 ## AI assistants
 
 The same calculators are available to Claude, ChatGPT, Cursor and other AI tools through the [Weeple MCP server](https://github.com/peeyushx/weeple-mcp) at `https://www.weeple.in/mcp`.
