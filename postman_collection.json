@@ -1,0 +1,287 @@
+{
+ "info": {
+  "name": "Weeple Logistics Calculator API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Free REST API for 251 logistics calculators (CFT, CBM, volumetric and chargeable weight, truck freight, part-load cost, container loading, Indian customs duty, GST, EOQ, unit converters) and Indian pincode search, from Weeple Logistics.\n\nNo sign-up or API key. Limits: 60 requests a minute and 5,000 a day per IP address (see the RateLimit-* response headers).\n\nHow it works: list calculators, read a calculator's inputs, then run it with GET (query string) or POST (JSON). Inputs you leave out use the calculator's defaults; metric and imperial units are both accepted.\n\nDocumentation and code samples: https://www.weeple.in/tools/api\nOpenAPI: https://www.weeple.in/api/v1/openapi.json\nThe same calculators in the browser: https://www.weeple.in/tools\n\nResults are estimates for planning."
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "https://www.weeple.in/api/v1"
+  }
+ ],
+ "item": [
+  {
+   "name": "Calculators",
+   "item": [
+    {
+     "name": "List or search calculators",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/calculators?q=cft",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "calculators"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "cft",
+         "description": "Keywords, e.g. cft, container load, customs duty"
+        }
+       ]
+      },
+      "description": "Returns calculator slugs with links to their details and run endpoints. Add category=<id> to filter."
+     }
+    },
+    {
+     "name": "List categories",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/categories",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "categories"
+       ],
+       "query": []
+      },
+      "description": "The calculator categories and how many calculators each has."
+     }
+    },
+    {
+     "name": "Get calculator details (CFT)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/calculators/cft-calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "calculators",
+        "cft-calculator"
+       ],
+       "query": []
+      },
+      "description": "Inputs (type, units, options, defaults), formula, JSON Schema and a ready-to-run example for one calculator. Replace cft-calculator with any slug."
+     }
+    },
+    {
+     "name": "Run CFT calculator (GET)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/calculators/cft-calculator/run?length=24&width=18&height=18&qty=10&dimUnit=in",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "calculators",
+        "cft-calculator",
+        "run"
+       ],
+       "query": [
+        {
+         "key": "length",
+         "value": "24",
+         "description": ""
+        },
+        {
+         "key": "width",
+         "value": "18",
+         "description": ""
+        },
+        {
+         "key": "height",
+         "value": "18",
+         "description": ""
+        },
+        {
+         "key": "qty",
+         "value": "10",
+         "description": "Number of boxes"
+        },
+        {
+         "key": "dimUnit",
+         "value": "in",
+         "description": "cm, in, m, mm or ft"
+        }
+       ]
+      },
+      "description": "Ten cartons of 24 x 18 x 18 inches. Each query parameter is an input id from the calculator's details."
+     }
+    },
+    {
+     "name": "Run volumetric weight calculator (POST)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/calculators/volumetric-weight-calculator/run",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "calculators",
+        "volumetric-weight-calculator",
+        "run"
+       ],
+       "query": []
+      },
+      "description": "Inputs in a JSON body. Add \"currency\": \"USD\" next to inputs to change how money results are formatted.",
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"inputs\": {\n    \"length\": 50,\n    \"width\": 40,\n    \"height\": 30,\n    \"dimUnit\": \"cm\",\n    \"qty\": 1,\n    \"divisor\": 5000\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "Run Indian customs duty calculator (POST)",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/calculators/india-customs-duty-calculator/run",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "calculators",
+        "india-customs-duty-calculator",
+        "run"
+       ],
+       "query": []
+      },
+      "description": "Start from GET /calculators/india-customs-duty-calculator to see every input. Anything you leave out uses the default.",
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Pincodes",
+   "item": [
+    {
+     "name": "Look up a pincode",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/pincodes?q=452001",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "pincodes"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "452001",
+         "description": "A 6 digit pincode, its first digits, or a place name"
+        }
+       ]
+      },
+      "description": "Post offices, district, state, coordinates and nearby pincodes."
+     }
+    },
+    {
+     "name": "Find the pincode of a place",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/pincodes?q=wagholi pune",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "pincodes"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "wagholi pune",
+         "description": "Area or post office name, optionally with city"
+        }
+       ]
+      },
+      "description": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "Quotes",
+   "item": [
+    {
+     "name": "Get a transport quote link",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/quote-link?from=Indore&to=Pune&goods=2BHK household goods",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "quote-link"
+       ],
+       "query": [
+        {
+         "key": "from",
+         "value": "Indore",
+         "description": ""
+        },
+        {
+         "key": "to",
+         "value": "Pune",
+         "description": ""
+        },
+        {
+         "key": "goods",
+         "value": "2BHK household goods",
+         "description": ""
+        }
+       ]
+      },
+      "description": "Returns a prefilled Weeple quote link and contacts. Nothing is booked or submitted."
+     }
+    }
+   ]
+  }
+ ]
+}
